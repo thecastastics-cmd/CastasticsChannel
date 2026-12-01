@@ -3527,6 +3527,132 @@ window.addEventListener("load", () => {
     };
   }
 </script>
-<!-- ===== END INFO ADDON ===== -->           
+<!-- ===== END INFO ADDON ===== -->  
+  <!-- ===== HERO 5-BANNER LOOP - ONE BOTTOM CODE - PASTE BEFORE </body> ===== -->
+<style>
+  /* Take over your existing .channel-banner - don't touch the top CSS */
+  .channel-banner{position:relative !important;height:520px !important;background-image:none !important;background-color:#000 !important;overflow:hidden !important;padding:0 !important}
+  .hero-slide{position:absolute !important;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.2s ease;pointer-events:none}
+  .hero-slide.active{opacity:1;pointer-events:auto;z-index:2}
+  .hero-shade{position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.85) 0%,rgba(0,0,0,.4) 55%,transparent 100%),linear-gradient(to top,rgba(0,0,0,.9) 0%,transparent 45%)}
+  .hero-content{position:absolute;left:24px;bottom:70px;right:24px;max-width:600px;z-index:3;text-align:left}
+  .hero-tag{display:inline-block;background:#ffcc00;color:#000;font-weight:900;font-size:11px;padding:5px 10px;border-radius:20px;letter-spacing:1px;margin-bottom:10px}
+  .hero-title{color:#fff;font-size:2.2rem;font-weight:900;line-height:1.05;margin:0 0 10px;text-shadow:2px 2px 0 #000}
+  .hero-desc{color:#ddd;font-size:14px;line-height:1.5;margin:0 0 16px;text-shadow:1px 1px 0 #000}
+  .hero-btns{display:flex;gap:10px;flex-wrap:wrap}
+  .hero-watch{background:#ffcc00;color:#000;border:none;padding:12px 20px;border-radius:6px;font-weight:900;cursor:pointer;font-size:13px}
+  .hero-trailer{background:rgba(0,0,0,.6);color:#ffcc00;border:1px solid #ffcc00;padding:12px 20px;border-radius:6px;font-weight:900;cursor:pointer;font-size:13px}
+  .hero-dots{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:5}
+  .hero-dot{width:28px;height:6px;border-radius:10px;border:none;background:rgba(255,255,255,.4);cursor:pointer;padding:0;transition:all .4s ease}
+  .hero-dot.active{width:48px;background:#ffcc00}
+  @media(max-width:600px){
+    .channel-banner{height:440px !important}
+    .hero-title{font-size:1.6rem}
+    .hero-content{bottom:60px;left:16px;right:16px}
+  }
+</style>
+<script>
+  (function(){
+    const banner = document.querySelector('.channel-banner');
+    if (!banner || banner.dataset.heroDone) return;
+    banner.dataset.heroDone = '1';
+
+    // ===== YOUR 5 BANNERS - CHANGE IMAGE / TEXT HERE ONLY =====
+    const slides = [
+      {
+        img: 'banner.gif',
+        tag: 'WELCOME • THE CASTASTICSVERSE',
+        title: 'Welcome To The CastasticsVerse',
+        desc: 'Movies, series, and all your favourite Castastians in one place.',
+        btn: '▶ BROWSE',
+        action: "document.getElementById('video-display').scrollIntoView({behavior:'smooth'})"
+      },
+      {
+        img: 'posters/thumb_movie1.jpg',
+        tag: 'MOVIE 1 • PG-13',
+        title: 'The Castastics Movie',
+        desc: 'David, a 16 yr old boy who dreams of becoming an artist, created books based upon his childhood with the help of his magical castastian friends.',
+        btn: '▶ WATCH NOW',
+        action: "playMedia('https://www.dropbox.com/scl/fi/asw36zly5e8gtoaiqtw8s/The-Castastics-Movie.mp4?rlkey=nqqr5pzt0u41pp4flh3e35u2l&st=e5w5jr2p&raw=1', 'The Castastics Movie')"
+      },
+      {
+        img: 'posters/thumb_movie2.jpg',
+        tag: 'MOVIE 2 • PG-13',
+        title: 'Into The CastasticVerse',
+        desc: 'David is off to a new chapter, but the Castastians have to stop Jael from destroying the CastasticVerse.',
+        btn: '▶ WATCH NOW',
+        action: "playMedia('https://www.dropbox.com/scl/fi/3qisp19s9zd7c0cf46hlm/The-Castastics-2_-Into-The-CastasticVerse-Full-Movie.mp4?rlkey=5cewkcfmpppi4t0h60s6pgpde&st=829h902b&raw=1', 'The Castastics 2: Into The CastasticVerse')"
+      },
+      {
+        img: 'posters/castastics_show.jpg',
+        tag: 'SERIES • 5 SEASONS',
+        title: 'The Castastics Series',
+        desc: '61 episodes. Metal Team, Super Toys, Letters, Numbers, and all your favourite Castastians.',
+        btn: '▶ WATCH EPISODES',
+        action: "document.getElementById('video-display').scrollIntoView({behavior:'smooth'})"
+      },
+      {
+        img: 'posters/idiotastics_show.jpg',
+        tag: 'COMEDY SERIES',
+        title: 'The Idiotastics',
+        desc: 'Brian, Rover, Badamario and BabyBrian — the dumbest, funniest show in the CastasticVerse.',
+        btn: '▶ WATCH NOW',
+        action: "document.getElementById('video-display').scrollIntoView({behavior:'smooth'})"
+      },
+    ];
+
+    // Build the slides inside your existing banner div
+    banner.innerHTML = slides.map((s, i) => `
+      <div class="hero-slide ${i===0?'active':''}" style="background-image:url('${s.img}')">
+        <div class="hero-shade"></div>
+        <div class="hero-content">
+          <div class="hero-tag">${s.tag}</div>
+          <h1 class="hero-title">${s.title}</h1>
+          <p class="hero-desc">${s.desc}</p>
+          <div class="hero-btns"><button class="hero-watch" onclick="${s.action.replace(/"/g, '&quot;')}">${s.btn}</button></div>
+        </div>
+      </div>
+    `).join('') + `
+      <div class="hero-dots">
+        ${slides.map((_, i) => `<button class="hero-dot ${i===0?'active':''}" data-hero-dot="${i}"></button>`).join('')}
+      </div>
+    `;
+
+    const slideEls = banner.querySelectorAll('.hero-slide');
+    const dotEls = banner.querySelectorAll('.hero-dot');
+    let idx = 0;
+    let timer = null;
+
+    function show(n) {
+      idx = n;
+      slideEls.forEach((s,i)=> s.classList.toggle('active', i===n));
+      dotEls.forEach((d,i)=> d.classList.toggle('active', i===n));
+    }
+    function restart() {
+      clearInterval(timer);
+      timer = setInterval(()=> show((idx+1)%slideEls.length), 7000); // SLOW: 7 sec per banner
+    }
+    dotEls.forEach(d => {
+      d.addEventListener('click', ()=> { show(Number(d.dataset.heroDot)); restart(); });
+    });
+
+    // Swipe on phone
+    let touchX = null;
+    banner.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, {passive:true});
+    banner.addEventListener('touchend', e => {
+      if (touchX === null) return;
+      const diff = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(diff) > 50) {
+        if (diff < 0) show((idx+1)%slideEls.length);
+        else show((idx-1+slideEls.length)%slideEls.length);
+        restart();
+      }
+      touchX = null;
+    }, {passive:true});
+
+    restart();
+  })();
+</script>
+<!-- ===== END HERO 5-BANNER LOOP ===== -->          
 </body>
 </html>
