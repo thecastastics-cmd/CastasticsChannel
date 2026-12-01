@@ -3658,5 +3658,36 @@ window.addEventListener("load", () => {
   })();
 </script>
 <!-- ===== END HERO 5-BANNER LOOP ===== -->
+    <!-- ===== FIX SERIES + IDIOTASTICS BUTTONS - PASTE AT VERY BOTTOM ===== -->
+<script>
+  (function(){
+    function fixButtons(){
+      const slides = document.querySelectorAll('.channel-banner .hero-slide');
+      if(!slides.length){ setTimeout(fixButtons, 500); return; }
+
+      // Slide 4 = Castastics Series (index 3)
+      const seriesBtn = slides[3]?.querySelector('.hero-watch');
+      if(seriesBtn){
+        seriesBtn.textContent = '▶ WATCH EPISODE 1';
+        seriesBtn.onclick = function(){
+          // 👇 REPLACE THIS LINK WITH YOUR SERIES EP 1 DROPBOX LINK, SAME AS MOVIES
+          playMedia('https://www.dropbox.com/scl/fi/h6kin2ngn7tje3ou50r9w/ep1.mp4?rlkey=o2cc76m7lmva5a0jnz0xu84vb&st=f7208p6i&raw=1', 'The Castastics Series - Episode 1');
+        };
+      }
+
+      // Slide 5 = Idiotastics (index 4)
+      const idiotBtn = slides[4]?.querySelector('.hero-watch');
+      if(idiotBtn){
+        idiotBtn.textContent = '▶ WATCH EPISODE 1';
+        idiotBtn.onclick = function(){
+          // 👇 REPLACE THIS LINK WITH YOUR IDIOTASTICS EP 1 DROPBOX LINK
+         playMedia('https://www.dropbox.com/scl/fi/stktzu7p1ivukwgruobta/The-Idiotastics-S1-EP-1-Rover-the-green-alien-pup-got-a-msg-for-you.mp4?rlkey=ymnwcka58ubmloqceer661tr6&st=2zdht4i9&raw=1', 'The Idiotastics - Episode 1');
+        };
+      }
+    }
+    fixButtons();
+  })();
+</script>
+<!-- ===== END FIX ===== -->
 </body>
 </html>
