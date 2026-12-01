@@ -3528,12 +3528,13 @@ window.addEventListener("load", () => {
   }
 </script>
 <!-- ===== END INFO ADDON ===== -->  
-  <!-- ===== HERO 5-BANNER LOOP - ONE BOTTOM CODE - PASTE BEFORE </body> ===== -->
+<!-- ===== HERO 5-BANNER LOOP - FIXED FILES + GIF - PASTE BEFORE </body> ===== -->
 <style>
-  /* Take over your existing .channel-banner - don't touch the top CSS */
   .channel-banner{position:relative !important;height:520px !important;background-image:none !important;background-color:#000 !important;overflow:hidden !important;padding:0 !important}
   .hero-slide{position:absolute !important;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.2s ease;pointer-events:none}
   .hero-slide.active{opacity:1;pointer-events:auto;z-index:2}
+  /* NEW: for the GIF - show whole thing, don't crop it */
+  .hero-slide.hero-contain{background-size:contain !important;background-repeat:no-repeat !important;background-color:#000 !important}
   .hero-shade{position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.85) 0%,rgba(0,0,0,.4) 55%,transparent 100%),linear-gradient(to top,rgba(0,0,0,.9) 0%,transparent 45%)}
   .hero-content{position:absolute;left:24px;bottom:70px;right:24px;max-width:600px;z-index:3;text-align:left}
   .hero-tag{display:inline-block;background:#ffcc00;color:#000;font-weight:900;font-size:11px;padding:5px 10px;border-radius:20px;letter-spacing:1px;margin-bottom:10px}
@@ -3557,10 +3558,11 @@ window.addEventListener("load", () => {
     if (!banner || banner.dataset.heroDone) return;
     banner.dataset.heroDone = '1';
 
-    // ===== YOUR 5 BANNERS - CHANGE IMAGE / TEXT HERE ONLY =====
+    // ===== YOUR 5 BANNERS - ONLY CHANGED THE 2 FILES + GIF FIT =====
     const slides = [
       {
         img: 'banner.gif',
+        fit: 'contain', // <-- GIF: show whole thing
         tag: 'WELCOME • THE CASTASTICSVERSE',
         title: 'Welcome To The CastasticsVerse',
         desc: 'Movies, series, and all your favourite Castastians in one place.',
@@ -3569,6 +3571,7 @@ window.addEventListener("load", () => {
       },
       {
         img: 'posters/thumb_movie1.jpg',
+        fit: 'cover',
         tag: 'MOVIE 1 • PG-13',
         title: 'The Castastics Movie',
         desc: 'David, a 16 yr old boy who dreams of becoming an artist, created books based upon his childhood with the help of his magical castastian friends.',
@@ -3577,6 +3580,7 @@ window.addEventListener("load", () => {
       },
       {
         img: 'posters/thumb_movie2.jpg',
+        fit: 'cover',
         tag: 'MOVIE 2 • PG-13',
         title: 'Into The CastasticVerse',
         desc: 'David is off to a new chapter, but the Castastians have to stop Jael from destroying the CastasticVerse.',
@@ -3584,7 +3588,9 @@ window.addEventListener("load", () => {
         action: "playMedia('https://www.dropbox.com/scl/fi/3qisp19s9zd7c0cf46hlm/The-Castastics-2_-Into-The-CastasticVerse-Full-Movie.mp4?rlkey=5cewkcfmpppi4t0h60s6pgpde&st=829h902b&raw=1', 'The Castastics 2: Into The CastasticVerse')"
       },
       {
-        img: 'posters/castastics_show.jpg',
+        // CHANGED: was posters/castastics_show.jpg (tall) -> now horizontal banner file
+        img: 'posters/castastics_banner.jpg',
+        fit: 'cover',
         tag: 'SERIES • 5 SEASONS',
         title: 'The Castastics Series',
         desc: '61 episodes. Metal Team, Super Toys, Letters, Numbers, and all your favourite Castastians.',
@@ -3592,7 +3598,9 @@ window.addEventListener("load", () => {
         action: "document.getElementById('video-display').scrollIntoView({behavior:'smooth'})"
       },
       {
-        img: 'posters/idiotastics_show.jpg',
+        // CHANGED: was posters/idiotastics_show.jpg (tall) -> now horizontal banner file
+        img: 'posters/idiotastics_banner.jpg',
+        fit: 'cover',
         tag: 'COMEDY SERIES',
         title: 'The Idiotastics',
         desc: 'Brian, Rover, Badamario and BabyBrian — the dumbest, funniest show in the CastasticVerse.',
@@ -3601,9 +3609,8 @@ window.addEventListener("load", () => {
       },
     ];
 
-    // Build the slides inside your existing banner div
     banner.innerHTML = slides.map((s, i) => `
-      <div class="hero-slide ${i===0?'active':''}" style="background-image:url('${s.img}')">
+      <div class="hero-slide ${i===0?'active':''} ${s.fit==='contain'?'hero-contain':''}" style="background-image:url('${s.img}')">
         <div class="hero-shade"></div>
         <div class="hero-content">
           <div class="hero-tag">${s.tag}</div>
@@ -3630,13 +3637,11 @@ window.addEventListener("load", () => {
     }
     function restart() {
       clearInterval(timer);
-      timer = setInterval(()=> show((idx+1)%slideEls.length), 7000); // SLOW: 7 sec per banner
+      timer = setInterval(()=> show((idx+1)%slideEls.length), 7000);
     }
     dotEls.forEach(d => {
       d.addEventListener('click', ()=> { show(Number(d.dataset.heroDot)); restart(); });
     });
-
-    // Swipe on phone
     let touchX = null;
     banner.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, {passive:true});
     banner.addEventListener('touchend', e => {
@@ -3649,10 +3654,9 @@ window.addEventListener("load", () => {
       }
       touchX = null;
     }, {passive:true});
-
     restart();
   })();
 </script>
-<!-- ===== END HERO 5-BANNER LOOP ===== -->          
+<!-- ===== END HERO 5-BANNER LOOP ===== -->
 </body>
 </html>
