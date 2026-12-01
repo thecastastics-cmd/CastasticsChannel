@@ -3320,5 +3320,213 @@ window.addEventListener("load", () => {
   };
 </script>
 <!-- ===== END V4.2 ===== -->
+<!-- ===== INFO ADDON - WITH YOUR DESCS - PASTE AFTER V4.2, BEFORE </body> ===== -->
+<style>
+  #media-info{max-width:900px;margin:14px auto 0;text-align:left;background:#111;border:1px solid #333;border-radius:8px;padding:16px;color:#fff;display:none}
+  #media-info .mi-title{font-size:1.3rem;font-weight:900;margin:0 0 8px}
+  #media-info .mi-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;font-size:12px;color:#ccc}
+  #media-info .mi-desc{color:#ddd;font-size:14px;line-height:1.6;margin:0 0 12px}
+  #media-info .mi-credits{font-size:13px;line-height:1.7;color:#bbb}
+  #media-info .mi-credits strong{color:#fff}
+</style>
+<script>
+  if (!window.__infoAddonInstalled) {
+    window.__infoAddonInstalled = true;
+    const _v4PlayMedia = window.playMedia;
+
+    // ===== YOUR EPISODE DESCS =====
+    const _episodeDesc = {
+      // --- THE CASTASTICS S1 ---
+      "castastics_s1e1": "Radio tries to destroy the Metal Team requested by Jerry who's out to destroy David's castastian friends.",
+      "castastics_s1e2": "The Super Toys faces of the evil toys",
+      "castastics_s1e3": "The Letters take on Tomato and Z.",
+      "castastics_s1e4": "The numbers declare war on the letters.",
+      "castastics_s1e5": "Silvia the scissors must face of his father, Evil Scissors.",
+      "castastics_s1e6": "Danny must face off against his evil brother, Jason.",
+      "castastics_s1e7": "Big Greene's brother, Ian tries to destroy his niece and nephew, Sabrina and Ice.",
+      "castastics_s1e8": "Jerry aka Seekya finally show up and tries to take down the Castastics but they fight back to protect David from him.",
+
+      // --- THE CASTASTICS S2 ---
+      "castastics_s2e1": "Bella explains what happens to some stuff that was confusing last episode.",
+      "castastics_s2e2": "Screw, one of the members of the Metal Team. A team of everyday metals that are superheroes. He got a brand new look and we get to even see David's old school picture he taken from graduation when he was graduating from Crystal Stream Government Primary School.",
+      "castastics_s2e3": "Harry the lock wonders if jordan the key, his best friend, is okay.",
+      "castastics_s2e4": "Carmen wanted Davids roblox account for some reason.",
+      "castastics_s2e5": "Springy corrected Springy mistake.",
+      "castastics_s2e6": "Ezekiel sadly died and was given a small funeral.",
+      "castastics_s2e7": "New metals join the metal team!",
+      "castastics_s2e8": "New Pens join the pen army.",
+      "castastics_s2e9": "David said one final message before he off to Brookhaven.",
+      "castastics_s2e10": "David showcase his castastic room.",
+      "castastics_s2e11": "Theres new castastics joining.",
+      "castastics_s2e12": "More super toys joining the team.",
+      "castastics_s2e13": "David did a room tour of his own house.",
+      "castastics_s2e14": "David showcase his super powered toys",
+      "castastics_s2e15": "David decides to show us his own drawings to prove he loves to draw and is an artist.",
+      "castastics_s2e16": "Layla has been fix up with a new look",
+      "castastics_s2e17": "Adrien got a brand new look.",
+
+      // --- THE CASTASTICS S3 ---
+      "castastics_s3e1": "Talos got heartbroken and decides to go on a rampage and thats when the super toys: Marty, Goofy and Adesh step in to stop her.",
+      "castastics_s3e2": "Sabrina and Ice, two siblings stray apart.",
+      "castastics_s3e3": "Gabby and Jenny take down the Evil Pen and his minions, the bad pens.",
+      "castastics_s3e4": "Boxlunch Killer aka Paul goes on a rampage that Super X, the super alien must stop him.",
+      "castastics_s3e5": "Mr. Fruitó was being rude to Bella the Pig, that she decides to give him a lesson he won't forget.",
+
+      // --- THE CASTASTICS S4 ---
+      "castastics_s4e1": "The Super Toy, Marvin tell someone to control their anger as he almost destroy the castastians.",
+      "castastics_s4e2": "Coffee and Maxwell, best buds are making too much noise via talking.",
+      "castastics_s4e3": "Pax, a talking mug found out that, he's a Bombastic.",
+      "castastics_s4e4": "Super paper saves the markers from silvia the scissors from cutting and eating them up.",
+      "castastics_s4e5": "Ezekiel the pen teaches Frank's son how to fight.",
+      "castastics_s4e6": "Sentient talking shoes love the slipper twins.",
+      "castastics_s4e7": "In the roblox world, ryan the cool bacon guy told noobie to be a man as he acts like a baby too much.",
+      "castastics_s4e8": "David checks up on his fave dog, Oscar",
+      "castastics_s4e9": "Meet black Perfume's daughter.",
+      "castastics_s4e10": "Brown wallet, a new castastian joins.",
+      "castastics_s4e11": "The super toys told us who they are and who their creator is.",
+      "castastics_s4e12": "New magnets are on the fridge we never seen before.",
+      "castastics_s4e13": "Steele and Danny the klipper are two metals that are friends.",
+      "castastics_s4e14": "James the Watch playing the fool",
+      "castastics_s4e15": "David playing with his foot by rolling it back and forward.",
+
+      // --- THE CASTASTICS S5 ---
+      "castastics_s5e1": "The noses are twins sentient beings.",
+      "castastics_s5e2": "Tea asking if castastians wants tea",
+      "castastics_s5e3": "Showcasing the castastic box.",
+      "castastics_s5e4": "Ronal King from the pens army is dancing away",
+      "castastics_s5e5": "In the future we see Zipper all grown up.",
+      "castastics_s5e6": "The plants are just chiling.",
+      "castastics_s5e7": "This is where former metal team villain, Radio lives.",
+      "castastics_s5e8": "Meet tape.",
+      "castastics_s5e9": "We go in the past to see David's primary school graduation.",
+      "castastics_s5e10": "David checks up on Oscar yet again...",
+      "castastics_s5e11": "Oscar, David's fave dog got train.",
+      "castastics_s5e12": "Rocket has bite David, this takes place in the past.",
+      "castastics_s5e13": "This is the first time David meets Rocket, also this is David's first dog before Oscar came along.",
+      "castastics_s5e14": "Boxlunch Killer sings and try to be funny.",
+      "castastics_s5e15": "David showcase the other castastians that are paper.",
+      "castastics_s5e16": "The Super Toys got a message to share.",
+
+      // --- THE IDIOTASTICS S1 ---
+      "idiotastics_s1e1": "Meet Rover, Brian's alien green dog.",
+      "idiotastics_s1e2": "Badamario is Brian's best friend and he orders you something",
+      "idiotastics_s1e3": "Brian is being driven around by this reckless driver.",
+      "idiotastics_s1e4": "Brian try to scare his lil brother, David",
+      "idiotastics_s1e5": "Brian adopted a kid namely BabyBrian",
+      "idiotastics_s1e6": "BabyBrian finally meet David's son and cousin, BabyDavid",
+      "idiotastics_s1e7": "Brian dont like to share things.",
+      "idiotastics_s1e8": "Brian, David and his son plays a little game together.",
+      "idiotastics_s1e9": "Brian ask the viewers if rather to save david or drop him.",
+
+      // --- THE IDIOTASTICS S2 ---
+      "idiotastics_s2e1": "Meet triple Asa's, the music star from the KPOP group, BABYMONSTER putting on a show.",
+      "idiotastics_s2e2": "Mr. Biscuit a cranky old baldin' man is being rude for no reason.",
+      "idiotastics_s2e3": "Brian be his weird-self.",
+      "idiotastics_s2e4": "David and Brian, watch funny moments of the two creative brothers.",
+      "idiotastics_s2e5": "Watch david funny moments",
+      "idiotastics_s2e6": "Brian learns how to fold clothes.",
+
+      // --- TALES OF THE CASTASTICS S1 ---
+      "tales_s1e1": "David just drawing his life away.",
+      "tales_s1e2": "Meet the smack hands, news reporters ready for some action",
+      "tales_s1e3": "A-Bomb runs away from his zombified friends...",
+      "tales_s1e4": "Sea creatures just laughing",
+      "tales_s1e5": "Pac man chases ghost to eat 'em",
+      "tales_s1e6": "A-Bomb finally save the day by blowin' up the zombies",
+      "tales_s1e7": "Boxlunch Killer eat a human",
+      "tales_s1e8": "Kenny is ready for a challenge from Three, whatever it is.",
+      "tales_s1e9": "The Artist battles Darker",
+      "tales_s1e10": "Ezekiel and his family plays with the super toys",
+      "tales_s1e11": "The pens are in trouble...",
+      "tales_s1e12": "Young Nate and Matt runs away from Ishmell who tries to throw stink bombs at 'em.",
+      "tales_s1e13": "The Sarcastics (1999 Version) tries to take down the supervillain, Flame",
+      "tales_s1e14": "The super toys battles the toy maker and his evil toys.",
+      "tales_s1e15": "Boxlunch Killer and Paul saves the world from a menacing villain.",
+    };
+
+    function _getSeasonEp(link) {
+      let seasonNum = null, epNum = null;
+      try {
+        const sel = window.event ? window.event.target : null;
+        if (sel && sel.tagName === 'SELECT') {
+          const opt = sel.options[sel.selectedIndex];
+          const group = opt.parentElement;
+          if (group && group.label) {
+            const m = group.label.match(/\d+/);
+            if (m) seasonNum = m[0];
+          }
+          const em = opt.text.match(/Ep\s*(\d+)/i);
+          if (em) epNum = em[1];
+        }
+      } catch(e) {}
+      if ((!seasonNum || !epNum) && link) {
+        const fm = link.match(/S(\d+)[-_ ]?EP[-_ ]?(\d+)/i);
+        if (fm) { seasonNum = seasonNum || fm[1]; epNum = epNum || fm[2]; }
+      }
+      if (!seasonNum) seasonNum = '1';
+      if (!epNum) epNum = '1';
+      return { seasonNum, epNum };
+    }
+
+    function _getShowKey(title) {
+      if (title.includes('Tales Of')) return 'tales';
+      if (title.includes('The Idiotastics')) return 'idiotastics';
+      return 'castastics';
+    }
+
+    window.playMedia = function(link, title) {
+      let clickedCard = null;
+      try {
+        const el = window.event ? window.event.target : null;
+        if (el && el.closest) clickedCard = el.closest('.card');
+      } catch(e) {}
+      const se = _getSeasonEp(link);
+      const result = _v4PlayMedia(link, title);
+      if (!link || link.includes('youtu') || link.includes('youtube')) return result;
+
+      let infoBox = document.getElementById('media-info');
+      if (!infoBox) {
+        const container = document.getElementById('player-container');
+        infoBox = document.createElement('div');
+        infoBox.id = 'media-info';
+        container.parentNode.insertBefore(infoBox, container.nextSibling);
+      }
+
+      let card = clickedCard;
+      if (!card) {
+        const cards = document.querySelectorAll('.card');
+        for (const c of cards) {
+          if (c.innerText.includes(title.split(' - ')[0])) { card = c; break; }
+        }
+      }
+
+      let desc = '', metaHTML = '', creditsHTML = '';
+      if (card) {
+        const d = card.querySelector('.movie-desc');
+        const m = card.querySelector('.movie-metadata');
+        const cr = card.querySelector('.movie-credits');
+        if (d) desc = d.innerText;
+        if (m) metaHTML = m.innerHTML;
+        if (cr) creditsHTML = cr.innerHTML;
+      }
+
+      const looksLikeEpisode = title.toLowerCase().includes('ep') || (card && card.querySelector('select'));
+      if (looksLikeEpisode) {
+        const key = `${_getShowKey(title)}_s${se.seasonNum}e${se.epNum}`;
+        if (_episodeDesc[key]) desc = _episodeDesc[key];
+      }
+
+      infoBox.style.display = 'block';
+      infoBox.innerHTML = `
+        <p class="mi-title">${title}</p>
+        ${metaHTML ? `<div class="mi-meta">${metaHTML}</div>` : ''}
+        ${desc ? `<p class="mi-desc">${desc}</p>` : ''}
+        ${creditsHTML ? `<div class="mi-credits">${creditsHTML}</div>` : ''}
+      `;
+      return result;
+    };
+  }
+</script>
+<!-- ===== END INFO ADDON ===== -->           
 </body>
 </html>
