@@ -3213,7 +3213,7 @@ window.addEventListener("load", () => {
   if(p) p.setAttribute("autocomplete", "current-password");
 });
  </script>
-<!-- ===== THUMBNAIL-FIRST V4 - FINAL - PASTE AT VERY BOTTOM BEFORE </body> ===== -->
+<!-- ===== THUMBNAIL-FIRST V4.2 - FIXED - PASTE AT VERY BOTTOM BEFORE </body> ===== -->
 <style>
   .thumb-stage{position:relative;width:100%;max-width:900px;aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden;cursor:pointer;margin:0 auto}
   .thumb-stage img{width:100%;height:100%;object-fit:cover;display:block}
@@ -3223,7 +3223,9 @@ window.addEventListener("load", () => {
   .thumb-ep-label .ep-title{color:#fff;font-family:sans-serif;font-weight:900;font-size:1.6rem;line-height:1.2;text-shadow:2px 2px 0 #000}
 </style>
 <script>
-  const _originalPlayMedia = playMedia;
+  // FIX: Save the REAL original BEFORE we overwrite it.
+  // Using window.playMedia = function stops the hoisting bug.
+  const _originalPlayMedia = window.playMedia;
 
   const _movieThumb = {
     'The Castastics Movie': 'posters/thumb_movie1.jpg',
@@ -3246,9 +3248,6 @@ window.addEventListener("load", () => {
 
   function _getEpisodeThumb(title, link) {
     let seasonNum = null, epNum = null;
-
-    // FIX 1: Use the DROPDOWN Season label, NOT the file name
-    // This handles your Season 5 = S4 files, and Idiotastics duplicate Ep numbers
     try {
       const sel = window.event ? window.event.target : null;
       if (sel && sel.tagName === 'SELECT') {
@@ -3262,16 +3261,12 @@ window.addEventListener("load", () => {
         if (em) epNum = em[1];
       }
     } catch(e) {}
-
-    // FIX 2: Fallback - parse Dropbox file name if dropdown failed
-    // e.g. The-Castastics-S2-EP-3-... -> S2 E3
     if ((!seasonNum || !epNum) && link) {
       const fm = link.match(/S(\d+)[-_ ]?EP[-_ ]?(\d+)/i);
       if (fm) { seasonNum = seasonNum || fm[1]; epNum = epNum || fm[2]; }
     }
     if (!seasonNum) seasonNum = '1';
     if (!epNum) epNum = '1';
-
     if (title.includes('Tales Of')) return `posters/thumb_tales_s${seasonNum}e${epNum}.jpg`;
     if (title.includes('The Idiotastics')) return `posters/thumb_idiotastics_s${seasonNum}e${epNum}.jpg`;
     if (title.includes('The Castastics')) return `posters/thumb_castastics_s${seasonNum}e${epNum}.jpg`;
@@ -3285,7 +3280,8 @@ window.addEventListener("load", () => {
     return 'posters/movie1.jpg';
   }
 
-  function playMedia(link, title) {
+  // NOTE: This is window.playMedia = function, NOT function playMedia
+  window.playMedia = function(link, title) {
     if (!link) return;
     // TRAILERS: UNCHANGED
     if (link.includes('youtu') || link.includes('youtube')) {
@@ -3321,8 +3317,8 @@ window.addEventListener("load", () => {
     document.getElementById('thumb-stage').onclick = function() {
       _originalPlayMedia(link, title);
     };
-  }
+  };
 </script>
-<!-- ===== END V4 ===== -->
+<!-- ===== END V4.2 ===== -->
 </body>
 </html>
