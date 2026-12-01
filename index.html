@@ -3213,6 +3213,116 @@ window.addEventListener("load", () => {
   if(p) p.setAttribute("autocomplete", "current-password");
 });
  </script>
+<!-- ===== THUMBNAIL-FIRST V4 - FINAL - PASTE AT VERY BOTTOM BEFORE </body> ===== -->
+<style>
+  .thumb-stage{position:relative;width:100%;max-width:900px;aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden;cursor:pointer;margin:0 auto}
+  .thumb-stage img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb-stage .thumb-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;border:none;background:#ffcc00;color:#000;font-size:34px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 0 25px rgba(0,0,0,.6);z-index:3}
+  .thumb-ep-label{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;text-align:left;z-index:2;background:linear-gradient(transparent 30%,rgba(0,0,0,.9))}
+  .thumb-ep-label .ep-num{background:#ffcc00;color:#000;font-weight:900;font-family:sans-serif;display:inline-block;padding:6px 12px;border-radius:20px;font-size:.85rem;width:fit-content;margin-bottom:10px}
+  .thumb-ep-label .ep-title{color:#fff;font-family:sans-serif;font-weight:900;font-size:1.6rem;line-height:1.2;text-shadow:2px 2px 0 #000}
+</style>
+<script>
+  const _originalPlayMedia = playMedia;
 
+  const _movieThumb = {
+    'The Castastics Movie': 'posters/thumb_movie1.jpg',
+    'The Castastics 2: Into The CastasticVerse': 'posters/thumb_movie2.jpg',
+    'The Castastics 3: Brookhaven': 'posters/thumb_movie3.jpg',
+    'The Castastics 4: Castastic Heroes': 'posters/thumb_movie4.jpg',
+    'The Castastics 5: The Final Battle': 'posters/thumb_movie5.jpg',
+    'The Super Toys (A Castastics Story)': 'posters/thumb_movie6.jpg',
+    'The Idiotastics Movie (A Castastics Story)': 'posters/thumb_movie7.jpg',
+  };
+  const _moviePoster = {
+    'The Castastics Movie': 'posters/movie1.jpg',
+    'The Castastics 2: Into The CastasticVerse': 'posters/movie2.jpg',
+    'The Castastics 3: Brookhaven': 'posters/movie3.jpg',
+    'The Castastics 4: Castastic Heroes': 'posters/movie4.jpg',
+    'The Castastics 5: The Final Battle': 'posters/movie5.jpg',
+    'The Super Toys (A Castastics Story)': 'posters/movie6.jpg',
+    'The Idiotastics Movie (A Castastics Story)': 'posters/movie7.jpg',
+  };
+
+  function _getEpisodeThumb(title, link) {
+    let seasonNum = null, epNum = null;
+
+    // FIX 1: Use the DROPDOWN Season label, NOT the file name
+    // This handles your Season 5 = S4 files, and Idiotastics duplicate Ep numbers
+    try {
+      const sel = window.event ? window.event.target : null;
+      if (sel && sel.tagName === 'SELECT') {
+        const opt = sel.options[sel.selectedIndex];
+        const group = opt.parentElement;
+        if (group && group.label) {
+          const m = group.label.match(/\d+/);
+          if (m) seasonNum = m[0];
+        }
+        const em = opt.text.match(/Ep\s*(\d+)/i);
+        if (em) epNum = em[1];
+      }
+    } catch(e) {}
+
+    // FIX 2: Fallback - parse Dropbox file name if dropdown failed
+    // e.g. The-Castastics-S2-EP-3-... -> S2 E3
+    if ((!seasonNum || !epNum) && link) {
+      const fm = link.match(/S(\d+)[-_ ]?EP[-_ ]?(\d+)/i);
+      if (fm) { seasonNum = seasonNum || fm[1]; epNum = epNum || fm[2]; }
+    }
+    if (!seasonNum) seasonNum = '1';
+    if (!epNum) epNum = '1';
+
+    if (title.includes('Tales Of')) return `posters/thumb_tales_s${seasonNum}e${epNum}.jpg`;
+    if (title.includes('The Idiotastics')) return `posters/thumb_idiotastics_s${seasonNum}e${epNum}.jpg`;
+    if (title.includes('The Castastics')) return `posters/thumb_castastics_s${seasonNum}e${epNum}.jpg`;
+    return null;
+  }
+
+  function _getFallbackPoster(title) {
+    if (title.includes('Tales Of')) return 'posters/tales.jpg';
+    if (title.includes('The Idiotastics')) return 'posters/idiotastics_show.jpg';
+    if (title.includes('The Castastics')) return 'posters/castastics_show.jpg';
+    return 'posters/movie1.jpg';
+  }
+
+  function playMedia(link, title) {
+    if (!link) return;
+    // TRAILERS: UNCHANGED
+    if (link.includes('youtu') || link.includes('youtube')) {
+      return _originalPlayMedia(link, title);
+    }
+    const display = document.getElementById('video-display');
+    const container = document.getElementById('player-container');
+    const text = document.getElementById('now-playing');
+    if (!display || !container) return _originalPlayMedia(link, title);
+
+    const isMovie = !!_movieThumb[title];
+    let thumb, fallback;
+    if (isMovie) {
+      thumb = _movieThumb[title];
+      fallback = _moviePoster[title];
+    } else {
+      thumb = _getEpisodeThumb(title, link) || _getFallbackPoster(title);
+      fallback = _getFallbackPoster(title);
+    }
+
+    display.style.display = "block";
+    text.innerText = "NOW PLAYING: " + title;
+    container.innerHTML = `
+      <div class="thumb-stage" id="thumb-stage">
+        <img src="${thumb}" onerror="this.onerror=null; this.src='${fallback}';">
+        <button class="thumb-play">▶</button>
+        <div class="thumb-ep-label">
+          ${isMovie ? '' : '<div class="ep-num">▶ WATCH EPISODE</div>'}
+          <div class="ep-title">${title}</div>
+        </div>
+      </div>`;
+    window.scrollTo({top: 0, behavior: 'smooth'});
+    document.getElementById('thumb-stage').onclick = function() {
+      _originalPlayMedia(link, title);
+    };
+  }
+</script>
+<!-- ===== END V4 ===== -->
 </body>
 </html>
