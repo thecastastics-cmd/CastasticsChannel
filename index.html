@@ -3818,6 +3818,29 @@ window.addEventListener("load", () => {
     }, 300);
   });
 </script>
-<!-- ===== END FIX ===== -->            
+<!-- ===== END FIX ===== --> 
+ <!-- ===== VERIFICATION EMAIL - BOTTOM CODE ONLY - DO NOT TOUCH TOP CODE ===== -->
+<script type="module">
+  import { getAuth, sendEmailVerification } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+  import { getApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+
+  const auth2 = getAuth(getApp());
+  const _oldSignup2 = window.handleSignup;
+
+  window.handleSignup = async () => {
+    await _oldSignup2();
+    // After YOUR signup runs, send the verification email
+    const user = auth2.currentUser;
+    if (user) {
+      try {
+        await sendEmailVerification(user);
+        console.log("Verification email sent to:", user.email);
+      } catch(e) {
+        console.log("Verification email failed:", e.message);
+      }
+    }
+  };
+</script>
+<!-- ===== END VERIFICATION EMAIL ===== -->           
 </body>
 </html>
