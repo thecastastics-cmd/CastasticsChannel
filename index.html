@@ -3693,5 +3693,63 @@ window.addEventListener("load", () => {
     margin-top: 8px !important;
   }
 </style>
+<!-- ===== FIX TRAILER DESC STUCK - PASTE AT VERY BOTTOM BEFORE </body> - REPLACES OLD FIX ===== -->
+<script>
+(function(){
+  if (window.__trailerDescFix2) return;
+  window.__trailerDescFix2 = true;
+
+  const _orig = window.playMedia;
+  if (typeof _orig !== 'function') return;
+
+  window.playMedia = function(link, title) {
+    const isTrailer = String(title || '').toLowerCase().includes('trailer') || String(link || '').includes('youtu');
+    // Strip " - Trailer" so we can find the real card
+    const baseTitle = String(title || '').replace(/\s*-\s*Trailer\s*$/i, '').trim();
+
+    const result = _orig(link, title);
+
+    // Only fix YouTube trailers - Watch Now already works via old code
+    if (!isTrailer) return result;
+
+    setTimeout(() => {
+      const box = document.getElementById('media-info');
+      if (!box) return;
+
+      // Find the card for THIS movie - trailer button IS inside the card, so closest works
+      let card = null;
+      try {
+        const el = window.event ? window.event.target : null;
+        if (el && el.closest) card = el.closest('.card');
+      } catch(e) {}
+
+      if (!card) {
+        const cards = document.querySelectorAll('.card');
+        const clean = baseTitle.toLowerCase();
+        for (const c of cards) {
+          const t = (c.querySelector('.movie-title')?.innerText || '').trim().toLowerCase();
+          if (t === clean) { card = c; break; }
+        }
+      }
+      if (!card) return; // if we can't find it, leave old desc - don't blank it
+
+      const d = card.querySelector('.movie-desc');
+      const m = card.querySelector('.movie-metadata');
+      const cr = card.querySelector('.movie-credits');
+
+      box.style.display = 'block';
+      box.innerHTML = `
+        <p class="mi-title">${title}</p>
+        ${m ? `<div class="mi-meta">${m.innerHTML}</div>` : ''}
+        ${d ? `<p class="mi-desc">${d.innerText}</p>` : ''}
+        ${cr ? `<div class="mi-credits">${cr.innerHTML}</div>` : ''}
+      `;
+    }, 50);
+
+    return result;
+  };
+})();
+</script>
+<!-- ===== END FIX ===== -->            
 </body>
 </html>
