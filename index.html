@@ -3696,5 +3696,55 @@ window.addEventListener("load", () => {
   })();
 </script>
 <!-- ===== END FIX ===== -->
+<!-- ===== FIX HEADER STACKED / PUSHED DOWN - PASTE AT VERY BOTTOM ===== -->
+<style>
+  .channel-header{
+    display:flex !important;
+    flex-direction:row !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
+    flex-wrap:nowrap !important;
+    gap:12px !important;
+    text-align:left !important;
+    padding:16px !important;
+  }
+  .channel-pfp{
+    width:64px !important;
+    height:64px !important;
+    min-width:64px !important;
+    flex-shrink:0 !important;
+    object-fit:cover !important;
+  }
+  .channel-details{
+    flex:1 !important;
+    min-width:0 !important;
+    text-align:left !important;
+  }
+  .channel-title{
+    margin:0 0 4px !important;
+    line-height:1 !important;
+  }
+  .channel-title-img{
+    height:34px !important;
+    width:auto !important;
+    max-width:100% !important;
+    object-fit:contain !important;
+    display:block !important;
+  }
+  /* Keep the sub text + buttons on the left, not centered */
+  .channel-details p,
+  .channel-details .channel-stats,
+  .channel-actions,
+  .channel-buttons{
+    text-align:left !important;
+    justify-content:flex-start !important;
+  }
+  @media(max-width:600px){
+    .channel-header{ gap:10px !important; padding:12px !important; }
+    .channel-pfp{ width:52px !important; height:52px !important; min-width:52px !important; }
+    .channel-title-img{ height:28px !important; }
+  }
+</style>
+<!-- ===== END FIX ===== -->    
 </body>
 </html>
