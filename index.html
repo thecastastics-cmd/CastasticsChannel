@@ -676,54 +676,6 @@ body.pitch-black-mode .container {
   height: 28px;
   filter: invert(1); /* makes black icons white for dark footer */
         }
-  .channel-title-img{
-  height: 44px !important;
-  width: auto !important;
-  max-width: 280px !important;
-  object-fit: contain !important;
-  display: block !important;
-        }
- /* --- FINAL HEADER FIX - FORCE SIDE BY SIDE --- */
-.channel-header {
-  display: flex !important;
-  flex-direction: row !important;
-  flex-wrap: nowrap !important;
-  align-items: center !important;
-  justify-content: flex-start !important;
-  gap: 12px !important;
-  text-align: left !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  margin: 0 0 15px 0 !important;
-  box-sizing: border-box !important;
-}
-.channel-pfp {
-  width: 70px !important;
-  height: 70px !important;
-  min-width: 70px !important;
-  flex-shrink: 0 !important;
-  object-fit: cover !important;
-}
-.channel-details {
-  flex: 1 !important;
-  min-width: 0 !important;
-  text-align: left !important;
-}
-.channel-title {
-  margin: 0 0 4px 0 !important;
-  line-height: 1 !important;
-}
-.channel-title-img {
-  height: 32px !important;
-  width: auto !important;
-  max-width: 100% !important;
-  display: block !important;
-  object-fit: contain !important;
-}
-.sub-count {
-  text-align: left !important;
-  margin: 0 0 8px 0 !important;
-        }       
    </style>
 </head>
 <body>
@@ -797,9 +749,7 @@ body.pitch-black-mode .container {
         <div class="channel-header">
   <img src="pfp.jpg" class="channel-pfp" alt="Channel PFP">
   <div class="channel-details">
-    <h1 class="channel-title">
-      <img src="channel-logo.png" class="channel-title-img" alt="The Castastics Channel">
-    </h1>
+    <h1>The Castastics Channel</h1>
                 <div class="sub-count">
     <span id="sub-count-text">Loading subscribers...</span> • 
     <span id="view-count-text">Loading views...</span>
@@ -870,8 +820,6 @@ body.pitch-black-mode .container {
                     </div>
 
                 </div>
-      </div> <!-- ADD THIS - closes channel-details -->
-        </div>
                 <button class="sub-btn" id="sub-button" onclick="handleAuthAction()">Login / Sign Up</button>
                 <button class="sub-btn" id="logoutBtn" style="display:none !important;">Logout</button>
             </div>
@@ -3742,55 +3690,5 @@ window.addEventListener("load", () => {
   })();
 </script>
 <!-- ===== END FIX ===== -->
-<!-- ===== FIX HEADER STACKED / PUSHED DOWN - PASTE AT VERY BOTTOM ===== -->
-<style>
-  .channel-header{
-    display:flex !important;
-    flex-direction:row !important;
-    align-items:center !important;
-    justify-content:flex-start !important;
-    flex-wrap:nowrap !important;
-    gap:12px !important;
-    text-align:left !important;
-    padding:16px !important;
-  }
-  .channel-pfp{
-    width:64px !important;
-    height:64px !important;
-    min-width:64px !important;
-    flex-shrink:0 !important;
-    object-fit:cover !important;
-  }
-  .channel-details{
-    flex:1 !important;
-    min-width:0 !important;
-    text-align:left !important;
-  }
-  .channel-title{
-    margin:0 0 4px !important;
-    line-height:1 !important;
-  }
-  .channel-title-img{
-    height:34px !important;
-    width:auto !important;
-    max-width:100% !important;
-    object-fit:contain !important;
-    display:block !important;
-  }
-  /* Keep the sub text + buttons on the left, not centered */
-  .channel-details p,
-  .channel-details .channel-stats,
-  .channel-actions,
-  .channel-buttons{
-    text-align:left !important;
-    justify-content:flex-start !important;
-  }
-  @media(max-width:600px){
-    .channel-header{ gap:10px !important; padding:12px !important; }
-    .channel-pfp{ width:52px !important; height:52px !important; min-width:52px !important; }
-    .channel-title-img{ height:28px !important; }
-  }
-</style>
-<!-- ===== END FIX ===== -->    
 </body>
 </html>
