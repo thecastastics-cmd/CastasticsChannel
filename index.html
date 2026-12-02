@@ -682,7 +682,48 @@ body.pitch-black-mode .container {
   max-width: 280px !important;
   object-fit: contain !important;
   display: block !important;
-        }      
+        }
+ /* --- FINAL HEADER FIX - FORCE SIDE BY SIDE --- */
+.channel-header {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+  text-align: left !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 0 15px 0 !important;
+  box-sizing: border-box !important;
+}
+.channel-pfp {
+  width: 70px !important;
+  height: 70px !important;
+  min-width: 70px !important;
+  flex-shrink: 0 !important;
+  object-fit: cover !important;
+}
+.channel-details {
+  flex: 1 !important;
+  min-width: 0 !important;
+  text-align: left !important;
+}
+.channel-title {
+  margin: 0 0 4px 0 !important;
+  line-height: 1 !important;
+}
+.channel-title-img {
+  height: 32px !important;
+  width: auto !important;
+  max-width: 100% !important;
+  display: block !important;
+  object-fit: contain !important;
+}
+.sub-count {
+  text-align: left !important;
+  margin: 0 0 8px 0 !important;
+        }       
    </style>
 </head>
 <body>
