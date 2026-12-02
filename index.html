@@ -3819,28 +3819,52 @@ window.addEventListener("load", () => {
   });
 </script>
 <!-- ===== END FIX ===== --> 
- <!-- ===== VERIFICATION EMAIL - BOTTOM CODE ONLY - DO NOT TOUCH TOP CODE ===== -->
+  <!-- ===== VERIFICATION EMAIL + BLOCK IF NOT VERIFIED - BOTTOM CODE ONLY ===== -->
 <script type="module">
-  import { getAuth, sendEmailVerification } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+  import { getAuth, sendEmailVerification, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
   import { getApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
 
   const auth2 = getAuth(getApp());
   const _oldSignup2 = window.handleSignup;
+  const _oldLogin2 = window.handleLogin;
+  const _oldSub2 = window.handleAuthAction;
 
+  // 1. SIGNUP: send email, then kick them out until they verify
   window.handleSignup = async () => {
     await _oldSignup2();
-    // After YOUR signup runs, send the verification email
     const user = auth2.currentUser;
     if (user) {
-      try {
-        await sendEmailVerification(user);
-        console.log("Verification email sent to:", user.email);
-      } catch(e) {
-        console.log("Verification email failed:", e.message);
-      }
+      try { await sendEmailVerification(user); } catch(e) {}
+      await signOut(auth2);
+      const err = document.getElementById("auth-error");
+      if (err) err.innerText = "Verification email sent to " + user.email + " — check your inbox (and spam) and click the link, then LOGIN.";
+      document.getElementById("auth-modal").style.display = "flex";
     }
   };
+
+  // 2. LOGIN: if not verified, kick them out + resend email
+  window.handleLogin = async () => {
+    await _oldLogin2();
+    const user = auth2.currentUser;
+    if (user && !user.emailVerified) {
+      try { await sendEmailVerification(user); } catch(e) {}
+      await signOut(auth2);
+      const err = document.getElementById("auth-error");
+      if (err) err.innerText = "You need to verify your email first! We just resent the link to " + user.email + " — check spam too.";
+      document.getElementById("auth-modal").style.display = "flex";
+    }
+  };
+
+  // 3. SUBSCRIBE: extra safety - can't subscribe if not verified
+  window.handleAuthAction = async () => {
+    const user = auth2.currentUser;
+    if (user && !user.emailVerified) {
+      alert("Verify your email first! Check your inbox for the link from Castastics.");
+      return;
+    }
+    await _oldSub2();
+  };
 </script>
-<!-- ===== END VERIFICATION EMAIL ===== -->           
+<!-- ===== END VERIFICATION ===== -->          
 </body>
 </html>
