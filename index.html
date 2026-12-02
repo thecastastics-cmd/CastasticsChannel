@@ -676,6 +676,13 @@ body.pitch-black-mode .container {
   height: 28px;
   filter: invert(1); /* makes black icons white for dark footer */
         }
+  .channel-title-img{
+  height: 44px !important;
+  width: auto !important;
+  max-width: 280px !important;
+  object-fit: contain !important;
+  display: block !important;
+        }      
    </style>
 </head>
 <body>
@@ -746,9 +753,9 @@ body.pitch-black-mode .container {
 
     <div class="container">
         
-        <div class="channel-header">
-            <img src="pfp.jpg" class="channel-pfp" alt="Channel PFP"> <div class="channel-details">
-                <h1>The Castastics Channel</h1>
+        <h1 class="channel-title">
+  <img src="channel-logo.png" class="channel-title-img" alt="The Castastics Channel">
+        </h1>
                 <div class="sub-count">
     <span id="sub-count-text">Loading subscribers...</span> • 
     <span id="view-count-text">Loading views...</span>
