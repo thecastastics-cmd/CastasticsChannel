@@ -3750,6 +3750,74 @@ window.addEventListener("load", () => {
   };
 })();
 </script>
+<!-- ===== END FIX ===== -->
+<!-- ===== FIX LOGIN FLICKER - PASTE AT VERY BOTTOM BEFORE </body> ===== -->
+<style>
+  /* Hide login UI until Firebase confirms - stops the fake "not logged in" flash */
+  body:not(.auth-ready) #logoutBtn { display: none !important; }
+  body:not(.auth-ready) #sub-button { opacity: 0.6; pointer-events: none; }
+  body:not(.auth-ready) #subscriber-perks-box { opacity: 0.6; }
+</style>
+<script>
+  // 1. Mark auth as PENDING, not logged out
+  // null = logged out, undefined = "we don't know yet"
+  window.currentUser = undefined;
+  window.__authReady = false;
+
+  // 2. Stop other code from showing "locked" perks before auth is ready
+  const _origPerks = window.checkSubscriberPerks;
+  window.checkSubscriberPerks = function() {
+    if (!window.__authReady) return; // wait, don't flash locked UI
+    if (_origPerks) return _origPerks();
+  };
+
+  // 3. Show "Checking..." instead of "Login / Sign Up" while we wait
+  const _subBtn = document.getElementById("sub-button");
+  if (_subBtn) _subBtn.innerText = "Checking login...";
+</script>
+<script type="module">
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+  import { getApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+  import { getDatabase, ref, get } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+  const auth = getAuth(getApp());
+  const db = getDatabase(getApp());
+
+  onAuthStateChanged(auth, async (user) => {
+    // Wait for the DB check in your main code to finish too
+    // Give it a tiny delay so window.currentUserIsSubbed is already set
+    setTimeout(() => {
+      window.__authReady = true;
+      document.body.classList.add('auth-ready');
+
+      // Now it's safe to show real perks / sub button
+      if (window.checkSubscriberPerks) {
+        // Temporarily restore original behaviour for this one call
+        const btn = document.getElementById("sub-button");
+        if (btn && !user) {
+          btn.innerText = "Login / Sign Up";
+        }
+      }
+      // Re-run perks with real state
+      if (typeof window._origPerksForFix !== 'function') {
+        // call the real perks logic by re-triggering via your existing function
+        // we bypassed it earlier, so run it now via a direct DOM update
+        const lockedBox = document.getElementById("perks-locked");
+        const unlockedBox = document.getElementById("perks-unlocked");
+        const mainBox = document.getElementById("subscriber-perks-box");
+        if (window.currentUserIsSubbed) {
+          if (lockedBox) lockedBox.style.display = "none";
+          if (unlockedBox) unlockedBox.style.display = "block";
+          if (mainBox) mainBox.style.border = "1px solid #ffcc00";
+        } else {
+          if (lockedBox) lockedBox.style.display = "block";
+          if (unlockedBox) unlockedBox.style.display = "none";
+          if (mainBox) mainBox.style.border = "2px dashed #444";
+        }
+      }
+    }, 300);
+  });
+</script>
 <!-- ===== END FIX ===== -->            
 </body>
 </html>
