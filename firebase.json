@@ -2,10 +2,23 @@
   "hosting": {
     "site": "castastics",
     "public": ".",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      "posters/**",
+      "*.jpg",
+      "*.jpeg",
+      "*.png",
+      "*.gif",
+      "*.webp",
+      "*.mp4",
+      "*.mp3"
+    ],
     "redirects": [
       {
         "source": "**",
-        "destination": "https://castastics.us.ci/:splat",
+        "destination": "https://castastics.us.ci",
         "type": 301
       }
     ]
