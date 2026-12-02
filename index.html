@@ -3865,6 +3865,44 @@ window.addEventListener("load", () => {
     await _oldSub2();
   };
 </script>
-<!-- ===== END VERIFICATION ===== -->          
+<!-- ===== END VERIFICATION ===== --> 
+ <!-- ===== FORGOT PASSWORD - BOTTOM CODE ONLY ===== -->
+<script type="module">
+  import { getAuth, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+  import { getApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+
+  const auth3 = getAuth(getApp());
+
+  // Add the button to your modal automatically
+  const checkModal = setInterval(() => {
+    const modal = document.getElementById("auth-modal");
+    const errBox = document.getElementById("auth-error");
+    if (modal && errBox && !document.getElementById("forgot-btn")) {
+      const btn = document.createElement("p");
+      btn.id = "forgot-btn";
+      btn.innerText = "Forgot Password?";
+      btn.style.cssText = "color:#ffcc00; cursor:pointer; font-family:sans-serif; font-size:0.85rem; margin-top:5px; text-decoration:underline;";
+      btn.onclick = async () => {
+        const email = document.getElementById("auth-email").value.trim();
+        if (!email) {
+          errBox.innerText = "Type your email first, then click Forgot Password?";
+          errBox.style.color = "#ff3333";
+          return;
+        }
+        try {
+          await sendPasswordResetEmail(auth3, email);
+          errBox.style.color = "#00ff88";
+          errBox.innerText = "Reset email sent to " + email + " — check your inbox (and spam)!";
+        } catch(e) {
+          errBox.style.color = "#ff3333";
+          errBox.innerText = e.message;
+        }
+      };
+      errBox.before(btn);
+      clearInterval(checkModal);
+    }
+  }, 500);
+</script>
+<!-- ===== END FORGOT PASSWORD ===== -->           
 </body>
 </html>
